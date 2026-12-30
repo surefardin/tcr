@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Mobile zoom disabled & responsive viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TuitionCare Rangpur</title>
+
+  <!-- Fast DNS & Connection Pre-warming for InfinityFree -->
+  <link rel="dns-prefetch" href="https://rangpur-tution-default-rtdb.firebaseio.com" />
+  <link rel="preconnect" href="https://rangpur-tution-default-rtdb.firebaseio.com" crossorigin />
+  <link rel="dns-prefetch" href="https://www.gstatic.com" />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link rel="preload" as="image" href="assets/logo.jpg" />
+
+  <!-- Crisp Fonts for Bengali & English -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <!-- Night sky -> sunrise background (30s sequence on main page) -->
+  <div class="sky" aria-hidden="true">
+    <div class="sky-dawn"></div>
+    <div class="stars"></div>
+    <div class="moon"></div>
+    <div class="sun"></div>
+  </div>
+
+  <!-- MAIN HOME VIEW -->
+  <div class="app-shell" id="homeView">
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="brand-logo-wrap" id="logoZoomBtn" role="button" tabindex="0" aria-label="লোগো বড় করে দেখুন">
+          <img class="dynamic-logo" decoding="async" fetchpriority="high" loading="eager" src="assets/logo.jpg" alt="Logo" />
+        </div>
+        <div class="brand-text-wrap">
+          <div class="brand-name dynamic-site-name">TuitionCare Rangpur</div>
+          <div class="brand-tagline"><span class="live-dot"></span> অফিসিয়াল টিউটর পোর্টাল</div>
+        </div>
+      </div>
+      <div class="verified-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+        Verified
+      </div>
+    </header>
+
+    <main class="main-container">
+      <section class="hero-card">
+        <div class="hero-badge-center">
+          <div class="hero-logo-big">
+            <img class="dynamic-logo" decoding="async" fetchpriority="high" loading="eager" src="assets/logo.jpg" alt="Site Logo" />
+          </div>
+          <h1 class="hero-title dynamic-site-name">TuitionCare Rangpur</h1>
+          <p class="hero-subtitle">রংপুর এবং বাংলাদেশের সেরা টিউটর নেটওয়ার্কে যুক্ত হয়ে আপনার টিউশন ক্যারিয়ার শুরু করুন</p>
+        </div>
+
+        <!-- Official Facebook & WhatsApp Icons -->
+        <div class="social-row">
+          <a id="fbLinkBtn" href="https://facebook.com" target="_blank" rel="noopener" class="social-btn fb ripple-btn" data-ripple="dark" aria-label="Facebook">
+            <svg class="social-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#1877F2" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            <span>Facebook</span>
+          </a>
+
+          <a id="waLinkBtn" href="https://wa.me/8801700000000" target="_blank" rel="noopener" class="social-btn wa ripple-btn" data-ripple="dark" aria-label="WhatsApp">
+            <svg class="social-icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#25D366" d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.906-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.344-5.109-4.484-5.266-4.688-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .422.016.609.016.203 0 .469-.078.734.563.266.656.922 2.25 1 2.406.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.938 1.016-1.25.219-.313.422-.266.719-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Primary CTA Buttons -->
+        <div class="action-stack">
+          <button type="button" class="btn-register ripple-btn" id="openRegistrationBtn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            <span>Registration Now</span>
+          </button>
+
+          <button type="button" class="btn-rn ripple-btn" data-ripple="dark" id="openRnLookupBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10h10"/><path d="M7 14h6"/></svg>
+            <span>RN number</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>Copyright &copy; 2026 <span class="dynamic-site-name">TuitionCare Rangpur</span>. সর্বস্বত্ব সংরক্ষিত।</div>
+      <div class="dev-line">Developer: <a href="https://t.me/pro_devlo" target="_blank" rel="noopener">developer</a></div>
+    </footer>
+  </div>
+
+  <!-- STEP 1: FULL SCREEN REGISTRATION FORM -->
+  <div class="fs-page" id="step1Page">
+    <div class="fs-topbar">
+      <button type="button" class="fs-back-btn ripple-btn" data-ripple="dark" onclick="closeAllPages()" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="fs-brand-mini">
+        <img class="dynamic-logo" decoding="async" loading="eager" src="" alt="Logo">
+        <span class="dynamic-site-name">TuitionCare Rangpur</span>
+      </div>
+      <div class="step-badge">১ম পেজ / ৩টি পেজ</div>
+    </div>
+
+    <div class="fs-body">
+      <div class="progress-track"><div class="progress-fill" style="width: 33.33%;"></div></div>
+
+      <form class="form-card" id="tutorForm" autocomplete="on">
+        <h2 class="form-heading">টিউটর রেজিস্ট্রেশন ফরম</h2>
+        <p class="form-sub">সকল তথ্য সঠিকভাবে পূরণ করুন (একবার পূরণ করলে পরবর্তীতে স্বয়ংক্রিয়ভাবে সাজেস্ট করবে)</p>
+
+        <div class="input-group">
+          <label class="input-label">Tutor Name <span class="req-star">*</span></label>
+          <input type="text" id="fTutorName" name="name" class="input-field suggest-field" data-history-key="tutorName" placeholder="আপনার পূর্ণ নাম লিখুন" required />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Tutor Contact Number <span class="req-star">*</span></label>
+          <input type="tel" id="fContact" name="tel" class="input-field suggest-field" data-history-key="contactNumber" placeholder="যেমন: 017XXXXXXXX" required />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Address <span class="req-star">*</span></label>
+          <input type="text" id="fAddress" name="street-address" class="input-field suggest-field" data-history-key="address" placeholder="স্থায়ী ঠিকানা (গ্রাম/থানা/জেলা)" required />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Tutor Guardian number <span class="req-star">*</span></label>
+          <input type="tel" id="fGuardian" class="input-field suggest-field" data-history-key="guardianNumber" placeholder="অভিভাবকের মোবাইল নম্বর" required />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Present Address <span class="req-star">*</span></label>
+          <input type="text" id="fPresentAddress" class="input-field suggest-field" data-history-key="presentAddress" placeholder="বর্তমান ঠিকানা (যেমন: লালবাগ, রংপুর)" required />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">SSC passing year + GPA <span class="req-star">*</span></label>
+          <input type="text" id="fSsc" class="input-field suggest-field" data-history-key="ssc" placeholder="যেমন: 2019 - GPA 5.00" required />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">HSC passing year + GPA <span class="req-star">*</span></label>
+          <input type="text" id="fHsc" class="input-field suggest-field" data-history-key="hsc" placeholder="যেমন: 2021 - GPA 5.00" required />
+        </div>
+
+        <!-- University/College Searchable Dropdown + Custom Typing -->
+        <div class="input-group">
+          <label class="input-label">Current University/ College <span class="req-star">*</span></label>
+          <div class="combo-wrap">
+            <input type="text" id="fUniversity" class="input-field combo-input" data-combo="university" placeholder="সিলেক্ট করুন অথবা প্রতিষ্ঠানের নাম লিখুন..." autocomplete="off" required />
+            <svg class="combo-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+            <div class="combo-dropdown" id="comboUniversity"></div>
+          </div>
+        </div>
+
+        <!-- Department/Subject Searchable Dropdown + Custom Typing -->
+        <div class="input-group">
+          <label class="input-label">Department/ Subject <span class="req-star">*</span></label>
+          <div class="combo-wrap">
+            <input type="text" id="fDepartment" class="input-field combo-input" data-combo="department" placeholder="সিলেক্ট করুন অথবা বিষয়/বিভাগ লিখুন..." autocomplete="off" required />
+            <svg class="combo-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+            <div class="combo-dropdown" id="comboDepartment"></div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Session <span class="req-star">*</span></label>
+          <input type="text" id="fSession" class="input-field suggest-field" data-history-key="session" placeholder="যেমন: 2021-22" required />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Experience <span class="req-star">*</span></label>
+          <textarea id="fExperience" class="textarea-field suggest-field" data-history-key="experience" placeholder="টিউশন অভিজ্ঞতা বিস্তারিত লিখে পাঠান (যেমন: ২ বছর ক্লাস ৯-১০ বিজ্ঞান বিভাগ পড়ানোর অভিজ্ঞতা আছে)..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-next-full ripple-btn">
+          <span>Next</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- STEP 2: FULL SCREEN NOTICE BOX -->
+  <div class="fs-page" id="step2Page">
+    <div class="fs-topbar">
+      <button type="button" class="fs-back-btn ripple-btn" data-ripple="dark" onclick="openPage('step1Page', 'back')" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="fs-brand-mini">
+        <img class="dynamic-logo" decoding="async" loading="eager" src="" alt="Logo">
+        <span class="dynamic-site-name">TuitionCare Rangpur</span>
+      </div>
+      <div class="step-badge">২য় পেজ / ৩টি পেজ</div>
+    </div>
+
+    <div class="fs-body">
+      <div class="progress-track"><div class="progress-fill" style="width: 66.66%;"></div></div>
+
+      <div class="notice-box-card">
+        <div class="notice-ribbon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>গুরুত্বপূর্ণ নোটিশ</span>
+        </div>
+
+        <h2 class="form-heading" style="margin-bottom: 14px;">আবেদনকারীর জন্য জরুরি নির্দেশনা</h2>
+
+        <div class="notice-content" id="noticeBoxContent">
+          নোটিশ লোড হচ্ছে...
+        </div>
+
+        <button type="button" class="btn-next-full ripple-btn" id="goToStep3Btn">
+          <span>Next</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: FULL SCREEN PAYMENT GATEWAY -->
+  <div class="fs-page" id="step3Page">
+    <div class="fs-topbar">
+      <button type="button" class="fs-back-btn ripple-btn" data-ripple="dark" onclick="openPage('step2Page', 'back')" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="fs-brand-mini">
+        <img class="dynamic-logo" decoding="async" loading="eager" src="" alt="Logo">
+        <span class="dynamic-site-name">TuitionCare Rangpur</span>
+      </div>
+      <div class="step-badge">৩য় পেজ / ৩টি পেজ</div>
+    </div>
+
+    <div class="fs-body">
+      <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+
+      <div class="gateway-card">
+        <div class="gateway-header">
+          <div class="gateway-header-logo">
+            <img class="dynamic-logo" decoding="async" loading="eager" src="" alt="Logo">
+          </div>
+          <div style="font-size: 1.15rem; font-weight: 800;" class="dynamic-site-name">TuitionCare Rangpur</div>
+          <div style="font-size: 0.86rem; opacity: 0.92;">নিরাপদ পেমেন্ট গেটওয়ে</div>
+          <div class="gateway-amount-pill">
+            পেমেন্ট পরিমাণ: ৳ <span id="gatewayTopAmount">0</span> টাকা
+          </div>
+        </div>
+
+        <form class="gateway-body" id="paymentForm">
+          <div class="send-money-instruction" id="paymentInstructionBox">
+            নিয়মাবলি লোড হচ্ছে...
+          </div>
+
+          <div class="input-label" style="margin-bottom: 10px;">পেমেন্ট মেথড সিলেক্ট করুন <span class="req-star">*</span></div>
+          <div class="methods-grid" id="paymentMethodsGrid">
+            <!-- Dynamically populated from Firebase -->
+          </div>
+
+          <div class="selected-number-box" id="selectedMethodBox">
+            <div>
+              <div style="font-size: 0.82rem; color: #0369a1; font-weight: 700;">এই নম্বরে Send Money করুন (<span id="selMethodName"></span>)</div>
+              <div style="font-size: 1.2rem; font-weight: 800; color: #0b1324; letter-spacing: 0.02em;" id="selMethodNumber"></div>
+            </div>
+            <button type="button" class="copy-mini-btn ripple-btn" id="copyMethodNumBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy
+            </button>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Amount (BDT)</label>
+            <input type="text" id="pAmountInput" class="input-field" readonly style="font-weight: 800; color: #4338ca; background: #eef2ff;" />
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">Transaction ID (ট্যানজেশন আইডি) <span class="req-star">*</span></label>
+            <input type="text" id="pTrxId" class="input-field" placeholder="যেমন: BKA8X92LP1" required style="text-transform: uppercase; font-weight: 700;" />
+          </div>
+
+          <button type="submit" class="btn-next-full ripple-btn" id="submitPaymentBtn">
+            <span>Submit Payment</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERIFICATION / STATUS FULL SCREEN -->
+  <div class="fs-page" id="verificationPage">
+    <div class="fs-topbar">
+      <div style="width: 40px;"></div>
+      <div class="fs-brand-mini" style="justify-content: center;">
+        <img class="dynamic-logo" decoding="async" loading="eager" src="" alt="Logo">
+        <span class="dynamic-site-name">TuitionCare Rangpur</span>
+      </div>
+      <div class="step-badge" id="verifyStatusBadge">যাচাই চলছে</div>
+    </div>
+
+    <div class="fs-body">
+      <div class="voice-msg" id="voiceMsg"></div>
+      <div class="status-center-card" id="verifyContentCard">
+        <!-- Populated dynamically based on status: pending / approved / rejected -->
+      </div>
+    </div>
+  </div>
+
+  <!-- RN NUMBER LOOKUP FULL SCREEN -->
+  <div class="fs-page" id="rnLookupPage">
+    <div class="fs-topbar">
+      <button type="button" class="fs-back-btn ripple-btn" data-ripple="dark" onclick="closeAllPages()" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="fs-brand-mini">
+        <img class="dynamic-logo" decoding="async" loading="eager" src="" alt="Logo">
+        <span class="dynamic-site-name">TuitionCare Rangpur</span>
+      </div>
+      <div class="step-badge">RN Lookup</div>
+    </div>
+
+    <div class="fs-body">
+      <div class="form-card" style="margin: auto 0;">
+        <div style="text-align: center; margin-bottom: 18px;">
+          <div style="width: 58px; height: 58px; border-radius: 16px; background: #eef2ff; color: #4338ca; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h2 class="form-heading">আপনার RN Number খুঁজুন</h2>
+          <p class="form-sub" style="margin-bottom: 0;">রেজিস্ট্রেশন করা ফোন নম্বর অথবা পেমেন্টের ট্যানজেশন আইডি দিন</p>
+        </div>
+
+        <form id="rnLookupForm">
+          <div class="input-group">
+            <label class="input-label">Tutor Contact Number / Transaction ID</label>
+            <input type="text" id="rnSearchQuery" class="input-field" placeholder="নম্বর বা ট্যানজেশন আইডি লিখুন..." required />
+          </div>
+          <button type="submit" class="btn-next-full ripple-btn" id="rnLookupSubmitBtn">
+            <span>RN নম্বর দেখুন</span>
+          </button>
+        </form>
+
+        <div id="rnLookupResult" style="margin-top: 20px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voice toggle (right side) -->
+  <button type="button" class="voice-fab hidden" id="voiceFab" data-state="off" aria-pressed="false" aria-label="ভয়েস চালু / বন্ধ">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+  </button>
+
+  <!-- Full-screen logo viewer -->
+  <div class="logo-zoom" id="logoZoom" aria-hidden="true">
+    <img id="logoZoomImg" src="" alt="Logo" />
+  </div>
+
+  <!-- Datalists for field history auto-suggest -->
+  <div id="historySuggestionsContainer"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toastBox"></div>
+
+  <!-- External JavaScript Module -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
