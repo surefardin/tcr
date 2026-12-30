@@ -998,6 +998,8 @@ voicePlayer.addEventListener("error", () => {
   } else {
     voiceWanted = false;
     setVoiceState("off");
+    console.error("Voice load failed, code:", voicePlayer.error && voicePlayer.error.code);
+    showToast("ভয়েস ফাইল লোড হয়নি। assets ফোল্ডার ও ফাইলের নাম চেক করুন।");
   }
 });
 voicePlayer.addEventListener("ended", () => {
@@ -1005,7 +1007,7 @@ voicePlayer.addEventListener("ended", () => {
   setVoiceState("off");
 });
 
-async function playVoice(kind) {
+async function playVoice(kind, fromUser = false) {
   voiceWanted = true;
   loadVoiceSrc(pickVoiceSrc(kind));
   try {
@@ -1016,6 +1018,8 @@ async function playVoice(kind) {
   } catch (e) {
     // Browser blocked sound (no user tap yet) -> show pulsing button, play on next tap
     setVoiceState("tap");
+    if (fromUser) showToast("ভয়েস চালু হয়নি। আবার বাটনে ট্যাপ করুন।");
+    console.warn("Voice play blocked/failed:", e);
   }
 }
 function stopVoice() {
@@ -1030,7 +1034,7 @@ $("voiceFab").addEventListener("click", () => {
     stopVoice(); // second tap = Off
     return;
   }
-  playVoice(isVerifyVisible() ? "tx" : "main");
+  playVoice(isVerifyVisible() ? "tx" : "main", true);
 });
 
 // Main page: auto voice after 30 seconds, only if the visitor is still on the main page
