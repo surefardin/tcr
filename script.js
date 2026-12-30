@@ -25,7 +25,7 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
 // Default Fallback Logo SVG
-const DEFAULT_LOGO = "assets/logo.jpg";
+const DEFAULT_LOGO = "logo.jpg";
 
 // Comprehensive Universities/Colleges (Rangpur + All Bangladesh)
 const UNIVERSITIES = [
@@ -945,9 +945,9 @@ $("rnLookupForm").addEventListener("submit", async (e) => {
 });
 
 /* ===================== v2 FEATURE LAYER: voice, logo viewer, footer hooks ===================== */
-const VOICE_DEFAULT_MAIN = "assets/voice1.mp3"; // main page (used when admin has no URL)
-const VOICE_DEFAULT_TX = "assets/voice2.mp3"; // after transaction ID submit
-const VOICE_FALLBACK_SRC = "assets/voice2.mp3"; // used if a voice file cannot be loaded
+const VOICE_DEFAULT_MAIN = "voice1.mp3"; // main page (used when admin has no URL)
+const VOICE_DEFAULT_TX = "voice2.mp3"; // after transaction ID submit
+const VOICE_FALLBACK_SRC = "voice2.mp3"; // used if a voice file cannot be loaded
 // Admin panel can set custom voice URLs (settings.mainVoiceUrl / settings.txVoiceUrl)
 function mainVoiceSrc() {
   return String(siteSettings.mainVoiceUrl || "").trim() || VOICE_DEFAULT_MAIN;
@@ -998,6 +998,8 @@ voicePlayer.addEventListener("error", () => {
   } else {
     voiceWanted = false;
     setVoiceState("off");
+    console.error("Voice load failed, code:", voicePlayer.error && voicePlayer.error.code);
+    showToast("ভয়েস ফাইল পাওয়া যায়নি। voice1.mp3 ও voice2.mp3 root-এ আছে কিনা দেখুন।");
   }
 });
 voicePlayer.addEventListener("ended", () => {
@@ -1005,7 +1007,7 @@ voicePlayer.addEventListener("ended", () => {
   setVoiceState("off");
 });
 
-async function playVoice(kind) {
+async function playVoice(kind, fromUser = false) {
   voiceWanted = true;
   loadVoiceSrc(pickVoiceSrc(kind));
   try {
@@ -1016,6 +1018,8 @@ async function playVoice(kind) {
   } catch (e) {
     // Browser blocked sound (no user tap yet) -> show pulsing button, play on next tap
     setVoiceState("tap");
+    if (fromUser) showToast("ভয়েস চালু হয়নি। আবার বাটনে ট্যাপ করুন।");
+    console.warn("Voice play blocked/failed:", e);
   }
 }
 function stopVoice() {
@@ -1030,7 +1034,7 @@ $("voiceFab").addEventListener("click", () => {
     stopVoice(); // second tap = Off
     return;
   }
-  playVoice(isVerifyVisible() ? "tx" : "main");
+  playVoice(isVerifyVisible() ? "tx" : "main", true);
 });
 
 // Main page: auto voice after 30 seconds, only if the visitor is still on the main page
